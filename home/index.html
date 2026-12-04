@@ -1,21 +1,148 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>My first Vue page</title>
-  <link rel="stylesheet" href="css/style.css?version=0.1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sancho Angelo S. Lucas | Personal Profile</title>
+  <link rel="stylesheet" href="css/style.css?version=1.5">
 </head>
 <body>
 
-<h1>Vue Example</h1>
+  <!-- // Background Video -->
+  <video class="bg-video" autoplay muted loop playsinline>
+    <source src="./videos/mybg.mp4" type="video/mp4">
+  </video>
+  <div class="bg-overlay"></div>
 
-<p>The message is taken from 'data' inside the Vue instance by writing {{ message }} inside the div with id="app".</p>
+  <!-- // Header & Music Player -->
+  <header class="site-header">
+    <div class="header-left">
+      <h1>Sancho's Personal Website</h1>
+      <audio class="bg-audio" controls loop preload="metadata">
+        <source src="./audios/bgmusic.mp3" type="audio/mpeg">
+      </audio>
+    </div>
 
-<div id="app">
-  {{ message }}
-</div>
+    <span class="subtitle">Start // Personal Profile</span>
+  </header>
 
-<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
-<script src="js/vue.js"></script>
+  <main class="metro-grid">
+    
+    <!-- // About Me Portion -->
+    <section class="tile tile-about" style="--tile-color: #00ABA9;">
+      <div class="tile-header">
+        <h2>About Me</h2>
+      </div>
+      <div class="tile-body about-trio">
+        <div class="about-item">
+          <img src="./images/Me.jpg" alt="Me" class="about-square-img">
+          <div class="about-label">
+            <span>Le Pic of Me</span>
+          </div>
+        </div>
 
+        <div class="about-item">
+          <img src="./images/MBTI.png" alt="INTP-T 5W6" class="about-square-img">
+          <div class="about-label">
+            <span>INTP-T</span>
+            <span>5W6</span>
+          </div>
+        </div>
+
+        <div class="about-item">
+          <img src="./images/Zodiac.png" alt="June Gemini" class="about-square-img">
+          <div class="about-label">
+            <span>June</span>
+            <span>Gemini</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- // Education and Courses Portion -->
+    <section class="tile tile-education" style="--tile-color: #2D89EF;">
+      <div class="tile-header edu-header-bar">
+        <h2>Education &amp; Course</h2>
+        <span class="edu-counter" id="eduCounter">1/2</span>
+      </div>
+      <div class="tile-body edu-carousel-wrapper">
+        <button class="edu-nav-btn" id="eduPrevBtn" aria-label="Previous education">&#10094;</button>
+        
+        <div class="edu-layout">
+          <img src="./images/APC.jpeg" alt="APC Logo" class="edu-img" id="eduImg">
+          <div class="edu-text">
+            <span class="edu-level-badge" id="eduLevel">College</span>
+            <p class="course-title" id="eduTitle">BS Information Technology</p>
+            <p><strong id="eduYears">2025 – Present</strong></p>
+            <p id="eduLine1">Pursuing a Bachelor of Science in Information Technology.</p>
+            <p id="eduLine2">Currently in 2nd year level.</p>
+          </div>
+        </div>
+
+        <button class="edu-nav-btn" id="eduNextBtn" aria-label="Next education">&#10095;</button>
+      </div>
+    </section>
+
+    <!-- // IT Experience Portion -->
+    <section class="tile tile-experience" style="--tile-color: #DA532C;">
+      <div class="tile-header">
+        <h2>IT Experience</h2>
+      </div>
+      <div class="tile-body">
+        <p><strong>Languages:</strong> HTML, CSS, JavaScript, Java, Python, Flutter</p>
+        <p><strong>Tools &amp; Databases:</strong> OutSystems, Cisco Packet Tracer, MySQL</p>
+      </div>
+    </section>
+
+    <!-- // Goals in Life Portion -->
+    <section class="tile tile-goals" style="--tile-color: #603CBA;">
+      <div class="tile-header goals-header">
+        <h2>Goals in Life</h2>
+      </div>
+      <div class="tile-body goals-layout">
+        <img src="./images/Dog Question.jpg" alt="Goal" class="goal-img">
+        <div class="goal-text-box">
+          <p>To graduate, give my mom a good life, have a family of my own, be successful, happy, and content when I grow old, and do more good deeds.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- // Hobbies and Interests Portion -->
+    <section class="tile tile-hobbies" style="--tile-color: #00A300;">
+      <div class="hobbies-content">
+        <span class="tag-badge">The things I enjoy doing &amp; engaging</span>
+        <h2>Hobbies &amp; Interests</h2>
+        <p class="hobbies-desc">
+          Gaming, tinkering with gadgets, studying hardware and software, organizing and inventory keeping, sleeping, eating, Japanese media and culture, listening to various genres of music, and cleaning.
+        </p>
+
+        <div class="category-nav" role="tablist">
+          <button class="nav-pill active" data-category="Games">Games</button>
+          <button class="nav-pill" data-category="Tinker">Tinker</button>
+          <button class="nav-pill" data-category="Likes">Likes</button>
+        </div>
+      </div>
+
+      <div class="hobbies-viewer">
+        <div class="carousel-frame">
+          <button class="carousel-btn prev-btn" id="prevBtn" aria-label="Previous image">&#10094;</button>
+          <img id="carouselImage" src="./images/CODM1.jpg" alt="Gallery Preview" title="Click to enlarge">
+          <button class="carousel-btn next-btn" id="nextBtn" aria-label="Next image">&#10095;</button>
+          <div class="image-caption-overlay" id="imageCaption">Former Call of Duty: Mobile MP (SND) and BR (Solo) Player</div>
+        </div>
+        <p class="showing-label">Showing: <span id="showingCategory">Games</span> (<span id="imageCounter">1/9</span>) &bull; Click image to enlarge</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- // Image Lightbox -->
+  <div class="simple-lightbox" id="lightboxModal">
+    <span class="simple-lightbox-close" id="lightboxClose">&times;</span>
+    <img id="lightboxImg" src="" alt="Enlarged Image">
+    <p id="lightboxCaption"></p>
+  </div>
+
+  <script src="js/vue.js?version=1.5"></script>
 </body>
 </html>
