@@ -1,0 +1,578 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #003643;
+  color: #ffffff;
+  height: 100vh;
+  padding: 16px 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* // Background Video */
+.bg-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.bg-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 28, 36, 0.50);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* // Header & Music Player */
+.site-header {
+  width: 100%;
+  max-width: 1800px;
+  margin: 0 auto 12px auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.site-header h1 {
+  font-size: clamp(1.45rem, 2.1vw, 2.3rem);
+  font-weight: 300;
+  letter-spacing: -0.5px;
+}
+
+.bg-audio {
+  height: 36px;
+  max-width: 280px;
+}
+
+.site-header .subtitle {
+  font-size: clamp(0.82rem, 0.95vw, 1rem);
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 300;
+}
+
+/* // Main Grid Layout */
+.metro-grid {
+  width: 100%;
+  max-width: 1800px;
+  margin: 0 auto;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-areas:
+    "about about about about about about about edu edu edu edu edu"
+    "exp   exp   exp   exp   exp   hobbies hobbies hobbies hobbies hobbies hobbies hobbies"
+    "goals goals goals goals goals hobbies hobbies hobbies hobbies hobbies hobbies hobbies";
+}
+
+.tile-about      { grid-area: about; }
+.tile-education  { grid-area: edu; }
+.tile-experience { grid-area: exp; }
+.tile-goals      { grid-area: goals; }
+.tile-hobbies    { grid-area: hobbies; }
+
+/* // Tile Styling */
+.tile {
+  background-color: color-mix(in srgb, var(--tile-color) 28%, rgba(0, 27, 34, 0.72));
+  backdrop-filter: blur(4px);
+  border: 2px solid var(--tile-color);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  padding: 14px 18px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.15s ease, outline 0.15s ease, background-color 0.2s ease;
+}
+
+.tile:hover {
+  background-color: color-mix(in srgb, var(--tile-color) 38%, rgba(0, 27, 34, 0.8));
+  outline: 2px solid rgba(255, 255, 255, 0.55);
+  outline-offset: -2px;
+}
+
+.tile-header h2 {
+  font-size: clamp(1.05rem, 1.25vw, 1.4rem);
+  font-weight: 400;
+  margin-bottom: 8px;
+  color: #ffffff;
+  border-bottom: 1px solid color-mix(in srgb, var(--tile-color) 55%, transparent);
+  padding-bottom: 4px;
+}
+
+.tile-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.tile-body p {
+  font-size: clamp(0.82rem, 0.88vw, 0.96rem);
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 4px;
+}
+
+/* // About Me Portion */
+.about-trio {
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(10px, 1.4vw, 22px);
+}
+
+.about-item {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 14px);
+  flex: 1;
+  min-width: 0;
+}
+
+.about-square-img {
+  width: clamp(78px, 6.8vw, 118px);
+  height: clamp(78px, 6.8vw, 118px);
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border: 2px solid var(--tile-color);
+  border-radius: 4px;
+  background-color: #001b22;
+  flex-shrink: 0;
+}
+
+.about-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  flex: 1;
+  font-size: clamp(0.88rem, 0.98vw, 1.08rem);
+  font-weight: 500;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+/* // Education and Courses Portion */
+.edu-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid color-mix(in srgb, var(--tile-color) 55%, transparent);
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+}
+
+.edu-header-bar h2 {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.edu-counter {
+  font-size: 0.82rem;
+  color: #8bc4ff;
+  font-weight: 600;
+}
+
+.edu-carousel-wrapper {
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.edu-nav-btn {
+  background-color: rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+  border: 1px solid color-mix(in srgb, var(--tile-color) 70%, white);
+  border-radius: 4px;
+  width: 28px;
+  height: 40px;
+  font-size: 1rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease;
+}
+
+.edu-nav-btn:hover {
+  background-color: var(--tile-color);
+}
+
+.edu-layout {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 12px;
+  align-items: center;
+}
+
+.edu-level-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 7px;
+  background-color: var(--tile-color);
+  border-radius: 3px;
+  margin-bottom: 3px;
+}
+
+.edu-img {
+  width: clamp(76px, 6.2vw, 108px);
+  height: clamp(76px, 6.2vw, 108px);
+  object-fit: cover;
+  border: 1px solid var(--tile-color);
+  border-radius: 4px;
+  flex-shrink: 0;
+  cursor: zoom-in;
+}
+
+.course-title {
+  font-size: clamp(0.92rem, 1.04vw, 1.14rem) !important;
+  font-weight: 600;
+  color: #8bc4ff !important;
+}
+
+/* // Goals in Life Portion */
+.goals-header h2 {
+  text-align: center;
+}
+
+.goals-layout {
+  flex-direction: row !important;
+  gap: clamp(14px, 1.5vw, 22px);
+  align-items: stretch;
+  justify-content: space-between;
+  min-height: 0;
+}
+
+.goal-img {
+  width: 44%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  border: 2px solid var(--tile-color);
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.goal-text-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4px;
+}
+
+.goal-text-box p {
+  font-size: clamp(0.95rem, 1.15vw, 1.32rem) !important;
+  line-height: 1.45 !important;
+  font-weight: 400;
+  color: #ffffff;
+  margin-bottom: 0 !important;
+}
+
+/* // Hobbies and Interests Portion */
+.tile-hobbies {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.hobbies-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  min-height: 0;
+}
+
+.tag-badge {
+  display: inline-block;
+  width: fit-content;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 3px 8px;
+  background-color: var(--tile-color);
+  border-radius: 4px;
+  color: #ffffff;
+}
+
+.hobbies-content h2 {
+  font-size: clamp(1.2rem, 1.45vw, 1.65rem);
+  font-weight: 400;
+}
+
+.hobbies-desc {
+  font-size: clamp(0.8rem, 0.85vw, 0.92rem);
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.category-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.nav-pill {
+  background: transparent;
+  color: #ffffff;
+  border: 1.5px solid var(--tile-color);
+  border-radius: 4px;
+  padding: 4px 12px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-pill:hover {
+  background-color: rgba(0, 163, 0, 0.35);
+}
+
+.nav-pill.active {
+  background-color: var(--tile-color);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* // Carousel Viewer */
+.hobbies-viewer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  gap: 6px;
+}
+
+.carousel-frame {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  background-color: #001b22;
+  border: 2px solid var(--tile-color);
+  border-radius: 5px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-in;
+}
+
+.carousel-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.carousel-frame:hover img {
+  transform: scale(1.02);
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.6);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 4px;
+  width: 32px;
+  height: 42px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  z-index: 2;
+  transition: background-color 0.15s ease;
+}
+
+.carousel-btn:hover {
+  background-color: var(--tile-color);
+}
+
+.prev-btn { left: 8px; }
+.next-btn { right: 8px; }
+
+.image-caption-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+  padding: 12px 10px 5px 10px;
+  font-size: 0.82rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.showing-label {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.85);
+  flex-shrink: 0;
+}
+
+.showing-label span {
+  font-weight: 600;
+  color: #7dff7d;
+}
+
+/* // Image Lightbox */
+.simple-lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  z-index: 9999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  cursor: zoom-out;
+}
+
+.simple-lightbox.open {
+  display: flex;
+}
+
+.simple-lightbox img {
+  max-width: 90vw;
+  max-height: 82vh;
+  object-fit: contain;
+  border-radius: 6px;
+  cursor: default;
+}
+
+.simple-lightbox p {
+  margin-top: 12px;
+  font-size: 1rem;
+  color: #ffffff;
+  text-align: center;
+}
+
+.simple-lightbox-close {
+  position: fixed;
+  top: 18px;
+  right: 26px;
+  font-size: 2.2rem;
+  color: #ffffff;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* // Tablet Responsive */
+@media (max-width: 1100px) {
+  html, body {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+  }
+
+  .metro-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "about   about"
+      "edu     exp"
+      "goals   goals"
+      "hobbies hobbies";
+  }
+
+  .goal-img {
+    width: 160px;
+    height: 160px;
+  }
+
+  .tile-hobbies {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .carousel-frame {
+    min-height: 220px;
+  }
+}
+
+/* // Mobile Responsive */
+@media (max-width: 680px) {
+  .metro-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "about"
+      "edu"
+      "exp"
+      "goals"
+      "hobbies";
+  }
+
+  .about-trio {
+    flex-direction: column !important;
+    align-items: stretch;
+  }
+
+  .about-label {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .tile-hobbies {
+    grid-template-columns: 1fr;
+  }
+
+  .edu-layout,
+  .goals-layout {
+    flex-direction: column !important;
+    align-items: center;
+  }
+
+  .edu-img,
+  .goal-img {
+    width: 130px;
+    height: 130px;
+  }
+
+  .carousel-frame {
+    aspect-ratio: 16 / 10;
+    min-height: 190px;
+  }
+}
