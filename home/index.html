@@ -4,8 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sancho Angelo S. Lucas | Personal Profile</title>
-  <link rel="stylesheet" href="css/binbows.css?version=1.6">
+  <link rel="stylesheet" href="css/binbows.css?version=1.7">
   <link rel="stylesheet" href="css/style.css?version=0.2">
+  <link rel="stylesheet" href="css/food.css?version=0.1">
 </head>
 <body>
 
@@ -152,8 +153,20 @@
     {{ message }}
   </div>
 
+  <h1>Example 'v-for' to create images and text</h1>
+  <p>The 'v-for' directive is used to create images and text based on the 'manyFoods' array in the Vue instance.</p>
+
+  <div id="app">
+    <div>
+      <figure v-for="x in manyFoods">
+        <img v-bind:src="x.url">
+        <figcaption>{{ x.name }}</figcaption>
+      </figure>
+    </div>
+
   <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
   <script src="js/overall.js?version=1.7"></script>
   <script src="js/vue.js?version=0.2"></script>
+  <script src="js/food.js?version=0.1"></script>
 </body>
 </html>
