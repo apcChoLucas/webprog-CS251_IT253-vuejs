@@ -4,9 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sancho Angelo S. Lucas | Personal Profile</title>
+
   <link rel="stylesheet" href="css/binbows.css?version=2.1">
-  <link rel="stylesheet" href="css/food.css?version=2.o">
-  <link rel="stylesheet" href="css/style.css?version=2.0">
+  <link rel="stylesheet" href="css/style.css?version=0.2">
+  <link rel="stylesheet" href="css/binbows.css?version=1.7">
+  <link rel="stylesheet" href="css/style.css?version=0.2">
+  <link rel="stylesheet" href="css/food.css?version=0.1">
+
 </head>
 <body>
 
@@ -19,7 +23,7 @@
   <!-- // Header & Music Player -->
   <header class="site-header">
     <div class="header-left">
-      <h2>SanchOS '26</h2>
+      <h1>SanchOS '26</h1>
       <audio class="bg-audio" controls loop preload="metadata">
         <source src="./audios/bgmusic.mp3" type="audio/mpeg">
       </audio>
@@ -146,6 +150,43 @@
     <p id="lightboxCaption"></p>
   </div>
 
+<<<<<<< HEAD
+<<<<<<< HEAD
+    <!-- // Vue -->
+  <h1>Vue Example</h1>
+  <p>The message is taken from 'data' inside the Vue instance by writing {{ message }} inside the div with id="app".</p>
+  <div id="app">
+    {{ message }}
+  </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script src="js/overall.js?version=1.7"></script>
+  <script src="js/vue.js?version=0.2"></script>
+=======
+    <!-- // Vue -->
+  <h1>Vue Example</h1>
+  <p>The message is taken from 'data' inside the Vue instance by writing {{ message }} inside the div with id="app".</p>
+  <div id="app">
+    {{ message }}
+  </div>
+
+  <h1>Example 'v-for' to create images and text</h1>
+  <p>The 'v-for' directive is used to create images and text based on the 'manyFoods' array in the Vue instance.</p>
+
+  <div id="app2">
+    <div>
+      <figure v-for="x in manyFoods">
+        <img v-bind:src="x.url">
+        <figcaption>{{ x.name }}</figcaption>
+      </figure>
+    </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script src="js/overall.js?version=1.7"></script>
+  <script src="js/vue.js?version=0.2"></script>
+  <script src="js/food.js?version=0.2"></script>
+>>>>>>> 5c855a0cddafe3e6a983913c7f44f3c154df297c
+=======
   <h1>Example 'v-for' to create images and text</h1>
   <p>The 'v-for' directive is used to create images and text based on the 'manyFoods' array in the Vue instance.</p>
 
@@ -163,5 +204,6 @@
   <script src="js/overall.js?version=2.1"></script>
   <script src="js/vue.js?version=1.1"></script>
   <script src="js/food.js?version=1.1"></script>
+>>>>>>> 522bded48c1b18bcd1980382d511e37a1cb2b134
 </body>
 </html>
