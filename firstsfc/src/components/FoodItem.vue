@@ -1,5 +1,5 @@
 <template>
- <div class="melon">
+  <div>
     <h2>{{ name }}</h2>
     <p>{{ message }}</p>
   </div>
@@ -9,19 +9,11 @@
 export default {
   data() {
     return {
-      name: 'Melons',
-      message: 'I like melons'
+      name: 'Apples',
+      message: 'I like apples'
     }
   }
 };
 </script>
 
-<style>
-  .melon {
-    border: dashed black 1px;
-    display: inline-block;
-    margin: 10px;
-    padding: 10px;
-    background-color: red;
-  }
-</style>
+<style></style>
